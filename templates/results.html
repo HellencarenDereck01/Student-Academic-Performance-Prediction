@@ -1,0 +1,2568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Results | Academic Insight</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    {% set score = prediction | float %}
+    {% set rounded_score = score | round(0, 'common') | int %}
+
+    {% if rounded_score > 100 %}
+        {% set rounded_score = 100 %}
+    {% elif rounded_score < 0 %}
+        {% set rounded_score = 0 %}
+    {% endif %}
+
+    {% if rounded_score >= 90 %}
+        {% set grade = "Excellent" %}
+        {% set grade_color = "#648B70" %}
+        {% set grade_bg = "#EAF1EB" %}
+        {% set description = "Outstanding performance! Your predicted academic score reflects a very strong level of achievement. Keep building on this success." %}
+
+    {% elif rounded_score >= 80 %}
+        {% set grade = "Very Good" %}
+        {% set grade_color = "#829B76" %}
+        {% set grade_bg = "#EDF1E9" %}
+        {% set description = "Very good performance! Your predicted score indicates strong academic progress. Continue developing your learning habits." %}
+
+    {% elif rounded_score >= 70 %}
+        {% set grade = "Good" %}
+        {% set grade_color = "#AD9658" %}
+        {% set grade_bg = "#F4F0E3" %}
+        {% set description = "Good performance! You are demonstrating a positive level of academic achievement. Consistent effort can help you progress further." %}
+
+    {% elif rounded_score >= 50 %}
+        {% set grade = "Satisfactory" %}
+        {% set grade_color = "#C99B7F" %}
+        {% set grade_bg = "#F5EBE5" %}
+        {% set description = "Satisfactory performance. You have a foundation to build on, with an opportunity to strengthen your academic results further." %}
+
+    {% else %}
+        {% set grade = "Needs Improvement" %}
+        {% set grade_color = "#BE7885" %}
+        {% set grade_bg = "#F5E9EC" %}
+        {% set description = "Your predicted score suggests that additional academic support and consistent effort may be helpful. Focus on strengthening your learning habits." %}
+    {% endif %}
+
+    <style>
+
+        :root {
+            --burgundy: #542D3B;
+            --burgundy-dark: #38202B;
+            --burgundy-light: #754758;
+            --blush: #D9B7C1;
+            --cream: #F8F4F1;
+            --muted: #947F88;
+            --line: #E9DFE1;
+            --white: #FFFFFF;
+            --grade-color: {{ grade_color }};
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(217, 183, 193, 0.18),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 10% 85%,
+                    rgba(84, 45, 59, 0.055),
+                    transparent 30%
+                ),
+                var(--cream);
+            color: var(--burgundy-dark);
+            min-height: 100vh;
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: var(--burgundy-dark);
+            color: white;
+            padding: 32px 23px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: rgba(217, 183, 193, 0.08);
+            filter: blur(65px);
+            bottom: 5%;
+            left: -110px;
+            pointer-events: none;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            margin-bottom: 58px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand span {
+            color: var(--blush);
+        }
+
+        .nav-heading {
+            color: #B99DA7;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 0 0 16px 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            color: #DCCBD1;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .nav-links a.active {
+            background: rgba(217, 183, 193, 0.15);
+            color: white;
+            border: 1px solid rgba(217, 183, 193, 0.25);
+            box-shadow:
+                inset 0 0 16px rgba(217, 183, 193, 0.08),
+                0 0 15px rgba(217, 183, 193, 0.08);
+        }
+
+        .nav-icon {
+            font-size: 16px;
+            width: 19px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 19px;
+            color: #BFAAB2;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            max-width: 1500px;
+            padding: 38px 5%;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 42px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .breadcrumb span {
+            color: var(--burgundy);
+        }
+
+        .report-tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--burgundy);
+            background: #F0E5E8;
+            border: 1px solid #E6D4DA;
+            padding: 8px 13px;
+            border-radius: 5px;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #789A7B;
+            box-shadow: 0 0 8px rgba(120,154,123,0.6);
+        }
+
+        /* PAGE HEADER */
+
+        .page-heading {
+            margin-bottom: 29px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: #A66B7D;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--burgundy);
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* STUDENT IDENTIFIER */
+
+        .student-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 21px;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .student-card:hover {
+            border-color: rgba(166, 107, 125, 0.35);
+            box-shadow: 0 0 20px rgba(217, 183, 193, 0.12);
+        }
+
+        .student-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .student-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--burgundy);
+        }
+
+        .student-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #F0E5E8;
+            color: var(--burgundy);
+            font-size: 17px;
+        }
+
+        /* RESULT PANEL */
+
+        .result-panel {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 35px;
+            padding: 34px 36px;
+            background: white;
+            border: 1px solid #E9DFE1;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 12px 35px rgba(84, 45, 59, 0.045),
+                0 0 25px rgba(217, 183, 193, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .result-panel::before {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            right: 0;
+            top: -145px;
+            background: rgba(217, 183, 193, 0.17);
+            filter: blur(65px);
+            pointer-events: none;
+        }
+
+        .result-panel::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--grade-color);
+        }
+
+        .result-panel:hover {
+            transform: translateY(-3px);
+            border-color: rgba(166, 107, 125, 0.35);
+            box-shadow:
+                0 15px 35px rgba(84, 45, 59, 0.08),
+                0 0 20px rgba(217, 183, 193, 0.12);
+        }
+
+        .score-content,
+        .chart-area {
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .score-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 82px;
+            line-height: 1;
+            color: var(--burgundy);
+            letter-spacing: -3px;
+            text-shadow: 0 4px 18px rgba(84, 45, 59, 0.08);
+        }
+
+        .score-number span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 23px;
+            font-weight: 500;
+            color: #B39AA4;
+            letter-spacing: 0;
+        }
+
+        .score-caption {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .grade-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 23px;
+            padding: 9px 15px;
+            border: 1px solid {{ grade_color }}55;
+            background: {{ grade_bg }};
+            color: var(--burgundy);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 12px rgba(84, 45, 59, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .grade-badge:hover {
+            box-shadow: 0 0 15px rgba(166, 107, 125, 0.20);
+        }
+
+        .grade-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--grade-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px {{ grade_color }}88;
+        }
+
+        /* DONUT CHART */
+
+        .chart-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: conic-gradient(
+                var(--grade-color) {{ rounded_score }}%,
+                #F0E7E9 {{ rounded_score }}%
+            );
+            box-shadow:
+                0 0 0 9px rgba(217, 183, 193, 0.10),
+                0 0 35px rgba(166, 107, 125, 0.20);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .donut::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .donut-inner {
+            position: relative;
+            z-index: 1;
+            color: var(--grade-color);
+            font-size: 32px;
+        }
+
+        .donut:hover {
+            transform: scale(1.045);
+            box-shadow:
+                0 0 0 12px rgba(217, 183, 193, 0.14),
+                0 0 42px rgba(166, 107, 125, 0.27);
+        }
+
+        /* PERFORMANCE SCALE */
+
+        .scale-panel {
+            margin-top: 20px;
+            padding: 27px 29px 25px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(84, 45, 59, 0.035);
+            transition: all 0.3s ease;
+        }
+
+        .scale-panel:hover {
+            transform: translateY(-3px);
+            border-color: rgba(166, 107, 125, 0.35);
+            box-shadow:
+                0 15px 35px rgba(84, 45, 59, 0.08),
+                0 0 20px rgba(217, 183, 193, 0.12);
+        }
+
+        .scale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 34px;
+        }
+
+        .scale-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--burgundy);
+            margin-bottom: 7px;
+        }
+
+        .scale-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .category-tag {
+            background: {{ grade_bg }};
+            color: var(--burgundy);
+            border: 1px solid {{ grade_color }}55;
+            padding: 8px 11px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(84, 45, 59, 0.06);
+        }
+
+        .scale-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 40px;
+        }
+
+        /* EXACT SCALE PROPORTIONS */
+
+        .scale-bar {
+            display: flex;
+            width: 100%;
+            height: 13px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(84, 45, 59, 0.08);
+        }
+
+        .scale-bar div {
+            flex: none;
+            height: 100%;
+            min-width: 0;
+            transition: filter 0.3s ease;
+        }
+
+        .scale-bar div:hover {
+            filter: brightness(1.08);
+        }
+
+        /* 0–49.99 */
+
+        .scale-1 {
+            width: 50%;
+            background: #C58B91;
+        }
+
+        /* 50–69.99 */
+
+        .scale-2 {
+            width: 20%;
+            background: #D9B6A2;
+        }
+
+        /* 70–79.99 */
+
+        .scale-3 {
+            width: 10%;
+            background: #D8C77D;
+        }
+
+        /* 80–89.99 */
+
+        .scale-4 {
+            width: 10%;
+            background: #A5B995;
+        }
+
+        /* 90–100 */
+
+        .scale-5 {
+            width: 10%;
+            background: #71977C;
+        }
+
+        /* SCORE MARKER */
+
+        .marker {
+            position: absolute;
+            left: {{ rounded_score }}%;
+            top: 0;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .marker-label {
+            padding: 6px 10px;
+            color: white;
+            background: var(--burgundy);
+            border: 1px solid var(--blush);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow:
+                0 4px 12px rgba(84, 45, 59, 0.18),
+                0 0 12px rgba(166, 107, 125, 0.20);
+            white-space: nowrap;
+        }
+
+        .marker-line {
+            width: 2px;
+            height: 34px;
+            background: var(--burgundy);
+        }
+
+        /* CATEGORY LABELS */
+
+        .scale-labels {
+            display: flex;
+            width: 100%;
+            margin-top: 12px;
+            gap: 0;
+        }
+
+        .scale-labels span {
+            min-width: 0;
+            padding: 0 3px;
+            text-align: center;
+            color: #88747D;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .scale-labels span:nth-child(1) { width: 50%; }
+        .scale-labels span:nth-child(2) { width: 20%; }
+        .scale-labels span:nth-child(3) { width: 10%; }
+        .scale-labels span:nth-child(4) { width: 10%; }
+        .scale-labels span:nth-child(5) { width: 10%; }
+
+        /* NUMBERS ALIGNED WITH COLOUR BOUNDARIES */
+
+        .scale-boundaries {
+            position: relative;
+            width: 100%;
+            height: 25px;
+            margin-top: 17px;
+            color: #947F88;
+            font-size: 11px;
+        }
+
+        .scale-boundaries span {
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .scale-boundaries span:nth-child(1) {
+            left: 0%;
+            transform: translateX(0);
+        }
+
+        .scale-boundaries span:nth-child(2) {
+            left: 50%;
+        }
+
+        .scale-boundaries span:nth-child(3) {
+            left: 70%;
+        }
+
+        .scale-boundaries span:nth-child(4) {
+            left: 80%;
+        }
+
+        .scale-boundaries span:nth-child(5) {
+            left: 90%;
+        }
+
+        .scale-boundaries span:nth-child(6) {
+            left: 100%;
+            transform: translateX(-100%);
+        }
+
+        /* INTERPRETATION */
+
+        .insight-panel {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 23px 25px;
+            margin-top: 20px;
+            background: linear-gradient(110deg, #F1E5E8, #F8F2EF);
+            border: 1px solid #E8D9DE;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(84, 45, 59, 0.035);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .insight-panel::after {
+            content: "";
+            position: absolute;
+            right: -45px;
+            bottom: -85px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(166,107,125,0.09);
+            filter: blur(35px);
+            pointer-events: none;
+        }
+
+        .insight-panel:hover {
+            box-shadow:
+                0 8px 24px rgba(84, 45, 59, 0.08),
+                0 0 18px rgba(217, 183, 193, 0.15);
+        }
+
+        .insight-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #E7D7DC;
+            border-radius: 8px;
+            color: #A66B7D;
+            font-size: 17px;
+        }
+
+        .insight-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-content .insight-label {
+            font-size: 9px;
+            letter-spacing: 1.8px;
+            font-weight: 700;
+            color: #A66B7D;
+            margin-bottom: 6px;
+        }
+
+        .insight-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--burgundy);
+            margin-bottom: 7px;
+        }
+
+        .insight-content p {
+            color: #79656F;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .actions-note {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 19px;
+            border-radius: 5px;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        /* GLOWING PRIMARY BUTTON */
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(
+                115deg,
+                #542D3B,
+                #754758,
+                #542D3B
+            );
+            background-size: 200% 100%;
+            border: 1px solid var(--burgundy);
+            box-shadow:
+                0 5px 16px rgba(84, 45, 59, 0.22),
+                0 0 0 1px rgba(217, 183, 193, 0.18);
+        }
+
+        .btn-primary::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                transparent,
+                rgba(255,255,255,0.28),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 150%;
+        }
+
+        .btn-primary:hover {
+            background-position: 100% 0;
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 22px rgba(84, 45, 59, 0.28),
+                0 0 20px rgba(166, 107, 125, 0.32);
+        }
+
+        /* SECONDARY BUTTON */
+
+        .btn-secondary {
+            color: var(--burgundy);
+            background: transparent;
+            border: 1px solid #D8C4CB;
+        }
+
+        .btn-secondary:hover {
+            background: #F0E5E8;
+            border-color: var(--blush);
+            transform: translateY(-2px);
+            box-shadow:
+                0 5px 15px rgba(84, 45, 59, 0.09),
+                0 0 12px rgba(217, 183, 193, 0.16);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--line);
+            margin-top: 33px;
+            padding-top: 16px;
+            color: #A18C95;
+            font-size: 10px;
+        }
+
+        /* PAGE ANIMATION */
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-panel,
+        .scale-panel,
+        .insight-panel {
+            animation: fadeInUp 0.65s ease both;
+        }
+
+        .scale-panel {
+            animation-delay: 0.10s;
+        }
+
+        .insight-panel {
+            animation-delay: 0.20s;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 215px;
+            }
+
+            .main-content {
+                padding: 30px 4%;
+            }
+
+            .result-panel {
+                padding: 28px;
+                gap: 20px;
+            }
+
+            .score-number {
+                font-size: 70px;
+            }
+
+            .donut {
+                width: 150px;
+                height: 150px;
+            }
+
+            .donut::before {
+                inset: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .nav-heading {
+                display: none;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main-content {
+                padding: 25px 17px;
+            }
+
+            .topbar {
+                margin-bottom: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .result-panel {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 29px 20px;
+            }
+
+            .score-number {
+                font-size: 72px;
+            }
+
+            .chart-area {
+                margin-top: 5px;
+            }
+
+            .scale-panel {
+                padding: 23px 16px;
+            }
+
+            .scale-header {
+                flex-direction: column;
+                margin-bottom: 30px;
+            }
+
+            .scale-labels span {
+                font-size: 8px;
+            }
+
+            .insight-panel {
+                padding: 19px 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-buttons .btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .report-tag {
+                font-size: 9px;
+                padding: 7px 9px;
+            }
+
+            .breadcrumb {
+                font-size: 10px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .scale-labels span {
+                font-size: 7px;
+                overflow-wrap: anywhere;
+            }
+
+            .scale-boundaries {
+                font-size: 9px;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    
+/* ==========================================
+   ACADEMIC INSIGHT — BURGUNDY LUXE EDITION
+========================================== */
+
+:root {
+    --burgundy: #401729;
+    --burgundy-dark: #270D1B;
+    --burgundy-light: #702443;
+    --blush: #E9A8C1;
+    --cream: #FFF9F5;
+    --muted: #806776;
+    --line: #EBDCE3;
+    --white: #FFFFFF;
+    --rose: #A52D60;
+    --rose-light: #D94F88;
+    --gold: #E8B94F;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 85% 5%,
+            rgba(217, 79, 136, 0.13),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 5% 80%,
+            rgba(64, 23, 41, 0.09),
+            transparent 35%
+        ),
+        #FFF9F5;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: linear-gradient(
+        155deg,
+        #270D1B 0%,
+        #401729 55%,
+        #702443 100%
+    );
+    box-shadow: 8px 0 35px rgba(39, 13, 27, 0.12);
+}
+
+.brand span {
+    color: #E9A8C1;
+    text-shadow: 0 0 15px rgba(233, 168, 193, 0.35);
+}
+
+.nav-links a.active {
+    background: linear-gradient(
+        110deg,
+        rgba(217, 79, 136, 0.25),
+        rgba(233, 168, 193, 0.12)
+    );
+    border: 1px solid rgba(233, 168, 193, 0.35);
+    box-shadow:
+        0 0 18px rgba(217, 79, 136, 0.15),
+        inset 0 0 15px rgba(255,255,255,0.04);
+}
+
+/* PAGE HEADINGS */
+
+.eyebrow,
+.insight-content .insight-label {
+    color: #A52D60;
+}
+
+.page-heading h1,
+.scale-header h3,
+.insight-content h3 {
+    color: #401729;
+}
+
+/* TOP STATUS */
+
+.report-tag {
+    color: #702443;
+    background: #F9E8EF;
+    border-color: #EBC7D6;
+}
+
+.status-dot {
+    background: #45A77B;
+    box-shadow: 0 0 12px rgba(69, 167, 123, 0.65);
+}
+
+/* STUDENT CARD */
+
+.student-card {
+    background: linear-gradient(
+        120deg,
+        #FFFFFF,
+        #FFF5F8
+    );
+    border: 1px solid #EBDCE3;
+    box-shadow: 0 5px 20px rgba(64, 23, 41, 0.04);
+}
+
+.student-icon {
+    background: linear-gradient(
+        135deg,
+        #F9E3EC,
+        #EFC2D5
+    );
+    color: #702443;
+}
+
+/* RESULT CARD */
+
+.result-panel {
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(217, 79, 136, 0.10),
+            transparent 32%
+        ),
+        linear-gradient(
+            120deg,
+            #FFFFFF,
+            #FFF8FA
+        );
+    border: 1px solid #EBDCE3;
+    box-shadow:
+        0 12px 35px rgba(64, 23, 41, 0.07),
+        0 0 25px rgba(217, 79, 136, 0.06);
+}
+
+.result-panel::after {
+    width: 4px;
+    background: linear-gradient(
+        180deg,
+        #E8B94F,
+        #A52D60
+    );
+}
+
+.score-number {
+    color: #401729;
+    text-shadow:
+        0 4px 18px rgba(64, 23, 41, 0.10);
+}
+
+.score-caption {
+    color: #806776;
+}
+
+/* CATEGORY BADGE */
+
+.grade-badge {
+    border-radius: 7px;
+    box-shadow:
+        0 4px 14px rgba(64, 23, 41, 0.08),
+        0 0 15px rgba(217, 79, 136, 0.08);
+}
+
+/* DONUT CHART */
+
+.donut {
+    box-shadow:
+        0 0 0 9px rgba(217, 79, 136, 0.09),
+        0 0 30px rgba(165, 45, 96, 0.18);
+}
+
+.donut:hover {
+    box-shadow:
+        0 0 0 13px rgba(217, 79, 136, 0.14),
+        0 0 45px rgba(165, 45, 96, 0.27);
+}
+
+/* PERFORMANCE SCALE */
+
+.scale-panel {
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #FFFAFC
+    );
+    border: 1px solid #EBDCE3;
+    box-shadow: 0 10px 30px rgba(64, 23, 41, 0.055);
+}
+
+/* Richer category colours */
+
+.scale-1 {
+    background: #C66D82;
+}
+
+.scale-2 {
+    background: #DFA487;
+}
+
+.scale-3 {
+    background: #E8B94F;
+}
+
+.scale-4 {
+    background: #91B78B;
+}
+
+.scale-5 {
+    background: #438D72;
+}
+
+.scale-bar {
+    height: 15px;
+    border-radius: 5px;
+    box-shadow:
+        0 3px 12px rgba(64, 23, 41, 0.10),
+        0 0 12px rgba(217, 79, 136, 0.07);
+}
+
+/* SCORE MARKER */
+
+.marker-label {
+    background: linear-gradient(
+        135deg,
+        #401729,
+        #A52D60
+    );
+    border: 1px solid #E9A8C1;
+    box-shadow:
+        0 5px 15px rgba(64, 23, 41, 0.25),
+        0 0 17px rgba(217, 79, 136, 0.22);
+}
+
+.marker-line {
+    background: #A52D60;
+    box-shadow: 0 0 8px rgba(165, 45, 96, 0.35);
+}
+
+.scale-labels span {
+    color: #806776;
+}
+
+.scale-boundaries {
+    color: #806776;
+}
+
+/* RESULT INTERPRETATION */
+
+.insight-panel {
+    background: linear-gradient(
+        115deg,
+        #F9E9EF,
+        #FFF4F6,
+        #FFF9F5
+    );
+    border: 1px solid #EBC7D6;
+    box-shadow: 0 6px 20px rgba(64, 23, 41, 0.045);
+}
+
+.insight-icon {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #F8DCE7
+    );
+    color: #A52D60;
+    border-color: #EBC7D6;
+}
+
+/* BUTTONS */
+
+.btn-primary {
+    background: linear-gradient(
+        115deg,
+        #401729,
+        #A52D60,
+        #D94F88
+    );
+    background-size: 200% 100%;
+    border: 1px solid #A52D60;
+    box-shadow:
+        0 6px 18px rgba(165, 45, 96, 0.25),
+        0 0 18px rgba(217, 79, 136, 0.15);
+}
+
+.btn-primary:hover {
+    background-position: 100% 0;
+    box-shadow:
+        0 9px 25px rgba(165, 45, 96, 0.32),
+        0 0 25px rgba(217, 79, 136, 0.35);
+}
+
+.btn-secondary {
+    border-color: #D7A8BB;
+    color: #702443;
+    background: #FFFFFF;
+}
+
+.btn-secondary:hover {
+    background: #F9E8EF;
+    border-color: #A52D60;
+    box-shadow: 0 5px 15px rgba(165, 45, 96, 0.12);
+}
+
+/* HOVER EFFECTS */
+
+.result-panel,
+.scale-panel,
+.student-card,
+.insight-panel {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.result-panel:hover,
+.scale-panel:hover {
+    transform: translateY(-3px);
+    border-color: rgba(165, 45, 96, 0.3);
+    box-shadow:
+        0 16px 38px rgba(64, 23, 41, 0.09),
+        0 0 22px rgba(217, 79, 136, 0.10);
+}
+
+/* FOOTER */
+
+.footer {
+    border-color: #EBDCE3;
+    color: #927789;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   ACADEMIC INSIGHT — RICH ROSE INTERFACE
+========================================= */
+
+/* Richer page background */
+
+body {
+    background:
+        radial-gradient(
+            circle at 80% 5%,
+            rgba(232, 182, 200, 0.48),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 5% 65%,
+            rgba(116, 52, 79, 0.10),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #F5E8ED,
+            #F9EFF1 50%,
+            #F2E2E8
+        );
+}
+
+/* Student identifier — no more plain white */
+
+.student-card {
+    background: linear-gradient(
+        115deg,
+        #F5E0E8,
+        #EED1DC,
+        #F8EAF0
+    );
+    border: 1px solid #E5BDCC;
+    box-shadow:
+        0 8px 25px rgba(64, 23, 41, 0.06),
+        inset 0 1px 0 rgba(255,255,255,0.65);
+}
+
+.student-icon {
+    background: linear-gradient(
+        135deg,
+        #E8B6C8,
+        #D98DAA
+    );
+    box-shadow: 0 0 18px rgba(165,45,96,0.14);
+}
+
+/* Main prediction card */
+
+.result-panel {
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(232, 182, 200, 0.55),
+            transparent 38%
+        ),
+        linear-gradient(
+            120deg,
+            #F9E9EF,
+            #F1D9E3 55%,
+            #F7E8ED
+        );
+    border: 1px solid #E5B8C9;
+    box-shadow:
+        0 15px 40px rgba(64, 23, 41, 0.09),
+        0 0 30px rgba(165, 45, 96, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* More contrast for score */
+
+.score-number {
+    color: #401729;
+    text-shadow:
+        0 3px 15px rgba(64, 23, 41, 0.12);
+}
+
+.score-label {
+    color: #74344F;
+}
+
+/* Donut centre */
+
+.donut::before {
+    background: linear-gradient(
+        135deg,
+        #FFF5F8,
+        #F2DDE6
+    );
+}
+
+/* Performance scale card */
+
+.scale-panel {
+    background: linear-gradient(
+        135deg,
+        #F8E9EF,
+        #F1DDE5 55%,
+        #F8EDF1
+    );
+    border: 1px solid #E5BDCC;
+    box-shadow:
+        0 12px 30px rgba(64, 23, 41, 0.07),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Richer category colours */
+
+.scale-1 {
+    background: #BE647D;
+}
+
+.scale-2 {
+    background: #D9939B;
+}
+
+.scale-3 {
+    background: #E5B84F;
+}
+
+.scale-4 {
+    background: #8FAF87;
+}
+
+.scale-5 {
+    background: #47886D;
+}
+
+/* Interpretation card */
+
+.insight-panel {
+    background: linear-gradient(
+        120deg,
+        #EBCBD8,
+        #F3DCE5 55%,
+        #E9C7D5
+    );
+    border: 1px solid #DFB0C2;
+    box-shadow:
+        0 8px 24px rgba(64, 23, 41, 0.06),
+        inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.insight-icon {
+    background: linear-gradient(
+        135deg,
+        #FFF5F8,
+        #E9B8CA
+    );
+    border-color: #DFAFC2;
+}
+
+/* Stronger heading contrast */
+
+.page-heading h1,
+.scale-header h3,
+.insight-content h3 {
+    color: #401729;
+}
+
+.page-heading p,
+.scale-header p,
+.score-caption {
+    color: #79576A;
+}
+
+/* Brighter action button */
+
+.btn-primary {
+    background: linear-gradient(
+        110deg,
+        #401729,
+        #8B2855,
+        #C13D75
+    );
+    box-shadow:
+        0 7px 20px rgba(139, 40, 85, 0.28),
+        0 0 22px rgba(193, 61, 117, 0.17);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 10px 28px rgba(139, 40, 85, 0.35),
+        0 0 30px rgba(193, 61, 117, 0.30);
+}
+
+/* Refined secondary button */
+
+.btn-secondary {
+    background: rgba(255,255,255,0.48);
+    border-color: #D5A4B7;
+}
+
+.btn-secondary:hover {
+    background: #F5DDE7;
+}
+
+/* Glowing card edges */
+
+.result-panel:hover,
+.scale-panel:hover,
+.student-card:hover {
+    border-color: #D68BA8;
+    box-shadow:
+        0 16px 38px rgba(64, 23, 41, 0.11),
+        0 0 24px rgba(193, 61, 117, 0.13);
+}
+
+/* Footer */
+
+.footer {
+    border-color: #DFBEC9;
+    color: #805E70;
+}
+
+/* =========================================
+   HIGH-CONTRAST BURGUNDY LUXE THEME
+========================================= */
+
+:root {
+    --burgundy: #401729;
+    --burgundy-dark: #270D1B;
+    --burgundy-light: #71334F;
+    --rose: #C13D75;
+    --rose-light: #E9A8C1;
+    --gold: #E8B94F;
+    --cream: #FFF9F5;
+}
+
+/* 1. NEUTRALISE THE WASHED-OUT BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(193, 61, 117, 0.09),
+            transparent 30%
+        ),
+        #F7F0F1;
+}
+
+/* 2. KEEP THE SIDEBAR DARK AND STRONG */
+
+.sidebar {
+    background: linear-gradient(
+        155deg,
+        #270D1B,
+        #401729 65%,
+        #54253B
+    );
+}
+
+/* 3. STUDENT IDENTIFIER */
+
+.student-card {
+    background: linear-gradient(
+        110deg,
+        #F0D8E2,
+        #E8C4D2
+    );
+    border: 1px solid #D9A6BB;
+    box-shadow: 0 7px 20px rgba(64, 23, 41, 0.07);
+}
+
+.student-card h2 {
+    color: #401729;
+}
+
+.student-icon {
+    background: #401729;
+    color: #FFFFFF;
+    box-shadow: 0 0 18px rgba(64, 23, 41, 0.18);
+}
+
+/* 4. DEEP BURGUNDY PREDICTION CARD */
+
+.result-panel {
+    background:
+        radial-gradient(
+            circle at 88% 25%,
+            rgba(193, 61, 117, 0.27),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #270D1B,
+            #401729 58%,
+            #54253B
+        );
+
+    border: 1px solid #75415A;
+
+    box-shadow:
+        0 18px 40px rgba(39, 13, 27, 0.20),
+        0 0 25px rgba(193, 61, 117, 0.10);
+}
+
+.result-panel::after {
+    background: linear-gradient(
+        180deg,
+        #E8B94F,
+        #E9A8C1,
+        #C13D75
+    );
+    width: 5px;
+}
+
+.score-label {
+    color: #E9B4C8;
+}
+
+.score-number {
+    color: #FFFFFF;
+    text-shadow: 0 0 22px rgba(255,255,255,0.10);
+}
+
+.score-number span {
+    color: #E8B94F;
+}
+
+.score-caption {
+    color: #E8C8D5;
+}
+
+/* 5. GOLD SCORE BADGE */
+
+.grade-badge {
+    background: linear-gradient(
+        120deg,
+        #F3D995,
+        #E8B94F
+    );
+    color: #401729;
+    border: 1px solid #F8E7B6;
+    box-shadow:
+        0 5px 18px rgba(232, 185, 79, 0.20);
+}
+
+.grade-dot {
+    background: #401729;
+    box-shadow: 0 0 8px rgba(64, 23, 41, 0.3);
+}
+
+/* 6. DONUT CHART */
+
+.donut {
+    box-shadow:
+        0 0 0 10px rgba(233, 168, 193, 0.10),
+        0 0 35px rgba(233, 168, 193, 0.22);
+}
+
+.donut::before {
+    background: #54253B;
+}
+
+.donut-inner {
+    color: #E8B94F;
+}
+
+/* 7. PERFORMANCE SCALE — LIGHT CONTRASTING SURFACE */
+
+.scale-panel {
+    background: #FFF9F5;
+    border: 1px solid #E4CCD5;
+    box-shadow:
+        0 12px 30px rgba(64, 23, 41, 0.07);
+}
+
+.scale-header h3 {
+    color: #401729;
+}
+
+.scale-header p {
+    color: #79596A;
+}
+
+/* Distinct performance colours */
+
+.scale-1 {
+    background: #B94F6B;
+}
+
+.scale-2 {
+    background: #D58B91;
+}
+
+.scale-3 {
+    background: #E8B94F;
+}
+
+.scale-4 {
+    background: #88AA7D;
+}
+
+.scale-5 {
+    background: #397D61;
+}
+
+/* 8. SCORE MARKER */
+
+.marker-label {
+    background: #401729;
+    color: #FFFFFF;
+    border: 1px solid #E8B94F;
+    box-shadow:
+        0 5px 15px rgba(64, 23, 41, 0.25),
+        0 0 14px rgba(193, 61, 117, 0.18);
+}
+
+.marker-line {
+    background: #401729;
+}
+
+.scale-labels span,
+.scale-boundaries {
+    color: #654354;
+}
+
+/* 9. INTERPRETATION PANEL */
+
+.insight-panel {
+    background: linear-gradient(
+        115deg,
+        #EBCBD8,
+        #F2DFE6
+    );
+    border: 1px solid #DDAFC0;
+}
+
+.insight-content h3 {
+    color: #401729;
+}
+
+.insight-content p {
+    color: #654354;
+}
+
+.insight-content .insight-label {
+    color: #A52D60;
+}
+
+.insight-icon {
+    background: #401729;
+    color: #E8B94F;
+    border-color: #75415A;
+}
+
+/* 10. BUTTONS */
+
+.btn-primary {
+    background: linear-gradient(
+        110deg,
+        #401729,
+        #8E2456,
+        #C13D75
+    );
+    border: 1px solid #C13D75;
+    box-shadow:
+        0 7px 20px rgba(64, 23, 41, 0.25),
+        0 0 16px rgba(193, 61, 117, 0.18);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 9px 25px rgba(64, 23, 41, 0.32),
+        0 0 25px rgba(193, 61, 117, 0.35);
+}
+
+.btn-secondary {
+    background: #F0D8E2;
+    border: 1px solid #D9A6BB;
+    color: #401729;
+}
+
+.btn-secondary:hover {
+    background: #E8C4D2;
+}
+
+/* 11. STRONGER CARD INTERACTIONS */
+
+.result-panel,
+.scale-panel,
+.student-card,
+.insight-panel {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.result-panel:hover,
+.scale-panel:hover {
+    transform: translateY(-3px);
+}
+
+.footer {
+    border-color: #DEC4CF;
+    color: #79596A;
+}
+
+/* =========================================
+   PREMIUM PERFORMANCE SCALE
+   DARK BERRY + CHAMPAGNE GOLD
+========================================= */
+
+/* Main panel */
+
+.scale-panel {
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(193, 61, 117, 0.23),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #351020,
+            #491B32 60%,
+            #54253B
+        );
+
+    border: 1px solid #79445D;
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 35px rgba(39, 13, 27, 0.16),
+        0 0 25px rgba(193, 61, 117, 0.08);
+
+    padding: 32px 35px;
+    transition: all 0.3s ease;
+}
+
+.scale-panel:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(39, 13, 27, 0.22),
+        0 0 30px rgba(193, 61, 117, 0.16);
+}
+
+/* Heading */
+
+.scale-header h3 {
+    color: #FFFFFF;
+    font-size: 25px;
+    letter-spacing: -0.4px;
+}
+
+.scale-header p {
+    color: #E5C5D3;
+    font-size: 13px;
+}
+
+/* Current grade label */
+
+.category-tag {
+    background: rgba(232, 185, 79, 0.15);
+    color: #F2D68E;
+    border: 1px solid rgba(232, 185, 79, 0.55);
+
+    box-shadow:
+        0 0 15px rgba(232, 185, 79, 0.10);
+}
+
+/* Performance bar */
+
+.scale-bar {
+    height: 17px;
+    border-radius: 5px;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.12),
+        0 5px 18px rgba(0,0,0,0.20);
+}
+
+/* Stronger category colours */
+
+.scale-1 {
+    background: #D65B79;
+}
+
+.scale-2 {
+    background: #E49A91;
+}
+
+.scale-3 {
+    background: #F0C45B;
+}
+
+.scale-4 {
+    background: #9FC18F;
+}
+
+.scale-5 {
+    background: #51A17B;
+}
+
+/* Category labels */
+
+.scale-labels {
+    margin-top: 16px;
+}
+
+.scale-labels span {
+    color: #F0DCE4;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Boundary numbers */
+
+.scale-boundaries {
+    color: #E9B4C8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* Score marker */
+
+.marker-label {
+    background: linear-gradient(
+        135deg,
+        #F3D995,
+        #E8B94F
+    );
+
+    color: #351020;
+    border: 1px solid #FFF0C5;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.20),
+        0 0 20px rgba(232, 185, 79, 0.32);
+}
+
+.marker-line {
+    background: #F0C45B;
+    box-shadow:
+        0 0 8px rgba(240, 196, 91, 0.65);
+}
+
+/* Subtle top highlight */
+
+.scale-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.scale-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+    );
+}
+
+/* Mobile spacing */
+
+@media (max-width: 768px) {
+    .scale-panel {
+        padding: 25px 17px;
+    }
+
+    .scale-header h3 {
+        font-size: 22px;
+    }
+
+    .scale-labels span {
+        font-size: 8px;
+    }
+}
+
+/* =========================================
+   HEADER + STUDENT IDENTIFIER
+   PREMIUM BURGUNDY FINISH
+========================================= */
+
+/* PAGE HEADER */
+
+.topbar {
+    margin-bottom: 48px;
+}
+
+.breadcrumb {
+    color: #805E70;
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: #401729;
+    font-weight: 600;
+}
+
+/* ANALYSIS STATUS */
+
+.report-tag {
+    background: linear-gradient(
+        120deg,
+        #401729,
+        #71334F
+    );
+    color: #FFFFFF;
+    border: 1px solid #9B5271;
+    border-radius: 7px;
+    padding: 11px 16px;
+
+    box-shadow:
+        0 5px 16px rgba(64, 23, 41, 0.15),
+        0 0 15px rgba(193, 61, 117, 0.10);
+}
+
+.status-dot {
+    background: #75D6A1;
+    box-shadow:
+        0 0 7px #75D6A1,
+        0 0 14px rgba(117, 214, 161, 0.55);
+}
+
+/* PAGE TITLE */
+
+.page-heading {
+    margin-bottom: 34px;
+}
+
+.eyebrow {
+    color: #B32E68;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.page-heading h1 {
+    color: #351020;
+    font-size: 42px;
+    letter-spacing: -1.2px;
+    text-shadow: 0 3px 15px rgba(64, 23, 41, 0.07);
+}
+
+.page-heading p {
+    color: #79596A;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* STUDENT IDENTIFIER CARD */
+
+.student-card {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 95% 10%,
+            rgba(233, 168, 193, 0.20),
+            transparent 30%
+        ),
+        linear-gradient(
+            110deg,
+            #351020,
+            #54253B 65%,
+            #71334F
+        );
+
+    border: 1px solid #8C4A68;
+    border-radius: 12px;
+
+    padding: 23px 29px;
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 10px 25px rgba(53, 16, 32, 0.16),
+        0 0 20px rgba(193, 61, 117, 0.09);
+
+    transition: all 0.3s ease;
+}
+
+/* Decorative light */
+
+.student-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: 90px;
+    top: -120px;
+
+    background: rgba(233, 168, 193, 0.18);
+    filter: blur(45px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Student label */
+
+.student-label {
+    color: #E9B4C8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    margin-bottom: 9px;
+}
+
+/* Student identifier */
+
+.student-card h2 {
+    color: #FFFFFF;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+/* Student icon */
+
+.student-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #F0CB83,
+        #E8A9C1
+    );
+
+    color: #401729;
+    font-size: 20px;
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.15),
+        0 0 18px rgba(232, 185, 79, 0.20);
+
+    transition: transform 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #D58BA8;
+
+    box-shadow:
+        0 14px 30px rgba(53, 16, 32, 0.20),
+        0 0 25px rgba(193, 61, 117, 0.16);
+}
+
+.student-card:hover .student-icon {
+    transform: rotate(5deg) scale(1.05);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 32px;
+    }
+
+    .student-card {
+        padding: 19px;
+    }
+
+    .student-card h2 {
+        font-size: 21px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Academic<span>Insight</span>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="nav-links">
+
+            <a href="/">
+                <span class="nav-icon">⌂</span>
+                Home
+            </a>
+
+            <a href="/predict-form">
+                <span class="nav-icon">▤</span>
+                Predict Performance
+            </a>
+
+            <a href="#" class="active">
+                <span class="nav-icon">◈</span>
+                Prediction Result
+            </a>
+
+            <a href="/about">
+                <span class="nav-icon">ⓘ</span>
+                About Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            STUDENT ACADEMIC PERFORMANCE PREDICTION<br>
+            Making academic insights easier to understand.
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <p class="breadcrumb">
+                Home / <span>Prediction Results</span>
+            </p>
+
+            <div class="report-tag">
+                <span class="status-dot"></span>
+                ANALYSIS COMPLETE
+            </div>
+
+        </div>
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-heading">
+
+            <div class="eyebrow">
+                ACADEMIC PERFORMANCE / REPORT
+            </div>
+
+            <h1>Prediction Overview</h1>
+
+            <p>
+                Your academic performance prediction is ready.
+                Explore the results and performance classification below.
+            </p>
+
+        </div>
+
+        <!-- STUDENT IDENTIFIER -->
+
+        {% if student_identifier %}
+
+        <div class="student-card">
+
+            <div>
+                <div class="student-label">STUDENT IDENTIFIER</div>
+                <h2>{{ student_identifier }}</h2>
+            </div>
+
+            <div class="student-icon">♙</div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- SCORE AND CHART -->
+
+        <section class="result-panel">
+
+            <div class="score-content">
+
+                <div class="score-label">
+                    PREDICTED ACADEMIC SCORE
+                </div>
+
+                <div class="score-number">
+                    {{ rounded_score }}<span> / 100</span>
+                </div>
+
+                <p class="score-caption">
+                    Estimated final academic score
+                </p>
+
+                <div class="grade-badge">
+                    <span class="grade-dot"></span>
+                    {{ grade }}
+                </div>
+
+            </div>
+
+            <div class="chart-area">
+
+                <div class="donut">
+                    <div class="donut-inner">✦</div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PERFORMANCE SCALE -->
+
+        <section class="scale-panel">
+
+            <div class="scale-header">
+
+                <div>
+                    <h3>Performance Scale</h3>
+
+                    <p>
+                        Your rounded score positioned across the five performance categories.
+                    </p>
+                </div>
+
+                <div class="category-tag">
+                    {{ grade }}
+                </div>
+
+            </div>
+
+            <div class="scale-wrapper">
+
+                <!-- SCORE MARKER -->
+
+                <div class="marker">
+
+                    <div class="marker-label">
+                        {{ rounded_score }}
+                    </div>
+
+                    <div class="marker-line"></div>
+
+                </div>
+
+                <!-- COLOURED PERFORMANCE SCALE -->
+
+                <div class="scale-bar">
+
+                    <div class="scale-1"></div>
+                    <div class="scale-2"></div>
+                    <div class="scale-3"></div>
+                    <div class="scale-4"></div>
+                    <div class="scale-5"></div>
+
+                </div>
+
+                <!-- CATEGORY LABELS -->
+
+                <div class="scale-labels">
+
+                    <span>Needs Improvement</span>
+                    <span>Satisfactory</span>
+                    <span>Good</span>
+                    <span>Very Good</span>
+                    <span>Excellent</span>
+
+                </div>
+
+                <!-- NUMERICAL BOUNDARIES -->
+
+                <div class="scale-boundaries">
+
+                    <span>0</span>
+                    <span>50</span>
+                    <span>70</span>
+                    <span>80</span>
+                    <span>90</span>
+                    <span>100</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RESULT INTERPRETATION -->
+
+        <section class="insight-panel">
+
+            <div class="insight-icon">✧</div>
+
+            <div class="insight-content">
+
+                <div class="insight-label">
+                    RESULT INTERPRETATION
+                </div>
+
+                <h3>Understanding Your Result</h3>
+
+                <p>{{ description }}</p>
+
+            </div>
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <p class="actions-note">
+                Evaluate another student's academic performance.
+            </p>
+
+            <div class="action-buttons">
+
+                <a href="/" class="btn btn-secondary">
+                    Back to Home
+                </a>
+
+                <a href="/predict-form" class="btn btn-primary">
+                    + New Prediction
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <span>ACADEMIC INSIGHT</span>
+
+            <span>STUDENT ACADEMIC PERFORMANCE PREDICTION</span>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

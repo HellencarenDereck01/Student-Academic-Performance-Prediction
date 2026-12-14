@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Insight | Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F8F3EF;
+            --burgundy: #542D3B;
+            --rose: #A66B7D;
+            --blush: #EAD5D8;
+            --white: #FFFFFF;
+            --text: #382C30;
+            --muted: #8B7D80;
+            --border: #EEE3E1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--cream);
+            border-bottom: 1px solid rgba(84,45,59,0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: var(--burgundy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #69585E;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose);
+        }
+
+        .nav-links .nav-button {
+            background: var(--burgundy);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            transition: 0.25s;
+        }
+
+        .nav-links .nav-button:hover {
+            background: #704052;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 85px 7% 90px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 65px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: clamp(42px, 5vw, 66px);
+            line-height: 1.13;
+            font-weight: 600;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 520px;
+            margin-top: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            margin-top: 35px;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--burgundy);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .primary-button:hover {
+            background: #704052;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(84,45,59,0.15);
+        }
+
+        .hero-note {
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* HERO IMAGE */
+
+        .hero-visual {
+            width: 100%;
+            min-height: 0;
+            background: transparent;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .hero-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+
+        /* INTRODUCTION STRIP */
+
+        .intro-strip {
+            background: white;
+            padding: 45px 7%;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .intro-strip h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 29px;
+            margin-bottom: 13px;
+        }
+
+        .intro-strip p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 75px 7%;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .section-eyebrow {
+            color: var(--rose);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .features-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .features-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 35px;
+        }
+
+        .features-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            max-width: 330px;
+            line-height: 1.8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 29px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(84,45,59,0.07);
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F7EBED;
+            color: var(--burgundy);
+            border-radius: 11px;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta-section {
+            margin: 0 7% 75px;
+            padding: 55px 35px;
+            background: #EAD5D8;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 34px;
+            margin-bottom: 13px;
+        }
+
+        .cta-section p {
+            color: #765D65;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--burgundy);
+            color: #E9DDE1;
+            padding: 30px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+        }
+
+        .footer-text {
+            color: #DCC4CB;
+            font-size: 11px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: #E9DDE1;
+            font-size: 11px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+            .hero {
+                gap: 35px;
+                padding-top: 65px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 18px 5%;
+                align-items: flex-start;
+                gap: 18px;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .features {
+                padding: 55px 6%;
+            }
+
+            .features-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                margin: 0 6% 55px;
+                padding: 40px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-links .nav-button {
+                padding: 10px 13px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+
+            <div class="brand-icon">
+                <svg width="27" height="27" viewBox="0 0 24 24"
+                     fill="none" stroke="white" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9l10-5 10 5-10 5L2 9z"/>
+                    <path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>
+                    <path d="M22 9v6"/>
+                </svg>
+            </div>
+
+            <div>
+                <div class="brand-name">Academic Insight</div>
+                <div class="brand-subtitle">PERFORMANCE ANALYTICS</div>
+            </div>
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/predict-form">Predict Performance</a>
+
+            <a href="/about">About Project</a>
+
+            <a href="/predict-form" class="nav-button">
+                Start Prediction
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    A DATA-DRIVEN APPROACH TO EDUCATION
+                </div>
+
+                <h1>
+                    Understanding performance.
+                    <span>Inspiring potential.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Academic Insight uses student academic and
+                    learning information to estimate final academic
+                    performance through machine learning.
+
+                    Explore a simple, data-driven approach to
+                    understanding academic outcomes.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/predict-form" class="primary-button">
+                        Start a Prediction
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    A student academic performance prediction platform
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT ACADEMIC EXCELLENCE IMAGE -->
+
+            <div class="hero-visual">
+
+                <img
+                    src="{{ url_for('static', filename='images/student-academic-excellence.png') }}"
+                    alt="Student holding books and celebrating academic excellence"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro-strip">
+
+            <h2>Bringing Data Science into Education</h2>
+
+            <p>
+                Academic performance is influenced by several
+                academic and learning-related factors. This project
+                explores how machine learning can use these indicators
+                to estimate students' final academic scores.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features">
+
+            <div class="features-heading">
+
+                <div>
+                    <div class="section-eyebrow">
+                        THE PLATFORM
+                    </div>
+
+                    <h2>What Academic Insight Offers</h2>
+                </div>
+
+                <p>
+                    A straightforward platform that combines
+                    student information, data processing and
+                    machine learning predictions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">◎</div>
+
+                    <h3>Performance Prediction</h3>
+
+                    <p>
+                        Generate estimated final academic scores
+                        using selected student academic and
+                        learning-related information.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⌕</div>
+
+                    <h3>Data-Driven Analysis</h3>
+
+                    <p>
+                        Apply machine learning techniques to
+                        analyse student information and produce
+                        academic performance estimates.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">▤</div>
+
+                    <h3>Simple Experience</h3>
+
+                    <p>
+                        Enter student information through a
+                        straightforward interface and view the
+                        generated prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="cta-section">
+
+            <h2>Ready to Explore Academic Performance?</h2>
+
+            <p>
+                Enter student information and generate an
+                estimated final academic score.
+            </p>
+
+            <a href="/predict-form" class="primary-button">
+                Start Your Prediction
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            <div class="footer-brand">Academic Insight</div>
+
+            <div class="footer-text">
+                Student Academic Performance Prediction
+            </div>
+        </div>
+
+        <div class="footer-links">
+
+            <a href="/">Home</a>
+
+            <a href="/predict-form">Predict Performance</a>
+
+            <a href="/about">About Project</a>
+
+        </div>
+
+        <div class="footer-text">
+            © 2026 Academic Insight
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
