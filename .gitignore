@@ -2,7 +2,7 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-artifacts/
+artifacts/*.csv
 data/raw/
 logs/
 .env
