@@ -1,3 +1,4 @@
+
 pandas
 numpy
 scikit-learn
@@ -7,3 +8,4 @@ jupyter
 flask
 xgboost
 joblib
+gunicorn
